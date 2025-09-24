@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Estudo | Seu Foco, Seu Dia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="light-mode">
+
+    <header class="header">
+        <h1>Painel de Estudo</h1>
+        <p>Organize suas tarefas e materiais de forma inteligente.</p>
+        <button id="theme-toggle-btn" title="Alternar Modo Escuro/Claro"><i class="fas fa-moon"></i></button>
+    </header>
+
+    <div class="tab-container">
+        <div class="tab-buttons">
+            <button class="tab-button active" data-tab="planner">Planner Diário</button>
+            <button class="tab-button" data-tab="subjects">Matérias & Links</button>
+            <button class="tab-button" data-tab="schedule">Cronograma</button>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="tab-content active" id="planner">
+            <div class="planner-grid">
+                <div class="card planner-section">
+                    <h2>O que fazer hoje?</h2>
+
+                    <div class="daily-goal">
+                        <label for="goal-input">Minha Meta Diária (tarefas):</label>
+                        <input type="number" id="goal-input" value="5" min="1">
+                        <button id="reset-progress-btn" title="Reiniciar Progresso Diário"><i class="fas fa-undo"></i></button>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="progress-bar"></div>
+                        </div>
+                        <p id="progress-text">0 de 5 tarefas concluídas.</p>
+                    </div>
+                    
+                    <div class="task-input-container">
+                        <input type="text" id="task-input" placeholder="Adicionar nova tarefa...">
+                        <button id="add-task-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <ul id="task-list">
+                    </ul>
+                </div>
+
+                <div class="card timer-card">
+                    <h2>Pomodoro Timer</h2>
+                    <div class="timer-config">
+                        <label for="work-time">Foco (min):</label>
+                        <input type="number" id="work-time" value="25" min="1" max="60">
+                        <label for="break-time">Pausa (min):</label>
+                        <input type="number" id="break-time" value="5" min="1" max="30">
+                    </div>
+                    <div class="timer-display">
+                        <div id="minutes">25</div>
+                        <div class="colon">:</div>
+                        <div id="seconds">00</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-btn"><i class="fas fa-play"></i> Iniciar</button>
+                        <button id="pause-btn" style="display: none;"><i class="fas fa-pause"></i> Pausar</button>
+                        <button id="reset-btn"><i class="fas fa-redo-alt"></i> Resetar</button>
+                    </div>
+                    <p class="timer-status" id="timer-status">Pronto para começar!</p>
+                    <audio id="alarm-sound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
+                </div>
+
+                <div class="card notes-card">
+                    <h2>Notas Rápidas</h2>
+                    <textarea id="notes-area" placeholder="Escreva suas ideias, lembretes ou resumos aqui..."></textarea>
+                    <button id="save-notes-btn"><i class="fas fa-save"></i> Salvar Notas</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="subjects">
+            <div class="card subjects-card">
+                <h2>Gerenciar Matérias e Links</h2>
+                <div class="subject-input-container">
+                    <input type="text" id="subject-name-input" placeholder="Nome da Matéria">
+                    <button id="add-subject-btn"><i class="fas fa-plus"></i> Adicionar Matéria</button>
+                </div>
+                <div id="subject-list">
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="schedule">
+            <div class="card schedule-card">
+                <h2>Cronograma Semanal</h2>
+                <table id="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Horário</th>
+                            <th>Domingo</th>
+                            <th>Segunda</th>
+                            <th>Terça</th>
+                            <th>Quarta</th>
+                            <th>Quinta</th>
+                            <th>Sexta</th>
+                            <th>Sábado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <div id="completion-message">
+        <i class="fas fa-check-circle"></i>
+        <span>Concluído!</span>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Painel de Estudo. Desenvolvido para estudantes.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
